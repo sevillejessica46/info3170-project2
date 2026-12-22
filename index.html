@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7138c7">
+  <title>ABC Hall Connect</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="ABC Hall Connect home" data-action="home">
+        <span class="brand-mark">A</span><span>ABC Hall <b>Connect</b></span>
+      </a>
+      <div class="top-actions">
+        <button id="role-chip" class="role-chip" data-action="switch-role" type="button">Resident ▾</button>
+        <button class="icon-button" id="notifications-button" aria-label="View announcements" title="Announcements">♢</button>
+        <button class="avatar" id="profile-button" aria-label="Profile">JS</button>
+      </div>
+    </header>
+    <div class="app-layout">
+      <aside class="sidebar">
+        <div class="sidebar-user"><div class="avatar large" id="sidebar-avatar">JS</div><div><strong id="sidebar-name">Jessica Seville</strong><small id="sidebar-role">Student Resident</small></div></div>
+        <nav id="navigation" aria-label="Main navigation"></nav>
+        <div class="sidebar-bottom">
+          <button class="nav-link" data-action="switch-role"><span>⇄</span> Switch demo role</button>
+          <button class="nav-link" data-action="reset"><span>↻</span> Reset demo data</button>
+        </div>
+        <p class="demo-note">Prototype demonstration<br>Data is stored in this browser.</p>
+      </aside>
+      <main id="main-content" class="main-content" tabindex="-1"></main>
+    </div>
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+    <dialog id="role-dialog" class="modal">
+      <form method="dialog" class="modal-card" id="role-form">
+        <div class="modal-heading"><div><p class="eyebrow">ABC HALL CONNECT</p><h2>Choose a demo role</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+        <p class="muted">Switch roles to demonstrate the different interfaces and workflows.</p>
+        <label for="role-select">View the system as</label>
+        <select id="role-select">
+          <option value="resident">Student Resident</option><option value="nursing">Nursing Resident</option>
+          <option value="management">Hall Management</option><option value="maintenance">Maintenance Staff</option>
+          <option value="security">Security Staff</option><option value="cleaning">Cleaning Staff</option>
+        </select>
+        <button class="primary-button full" value="confirm" id="confirm-role">Continue</button>
+      </form>
+    </dialog>
+    <dialog id="profile-dialog" class="modal"><form method="dialog" class="modal-card"><div class="modal-heading"><h2>Demo profile</h2><button class="icon-button" value="cancel">×</button></div><p id="profile-details"></p><p class="muted small">This is a demonstration profile. No real account authentication is performed.</p><button class="secondary-button full" value="cancel">Close</button></form></dialog>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
